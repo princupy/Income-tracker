@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d8f6f" />
+  <title>RozUSDT Pulse</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+
+  <main class="app-shell">
+    <header class="topbar card">
+      <div>
+        <p class="eyebrow">USDT Finance Dashboard</p>
+        <h1>RozUSDT Pulse</h1>
+        <p class="subtitle">Track daily income, expense, profit analytics, and live conversions.</p>
+      </div>
+      <div class="topbar-actions">
+        <label class="inline-control" for="displayCurrency">
+          <span>Display Currency</span>
+          <select id="displayCurrency" aria-label="Display currency"></select>
+        </label>
+        <button id="themeToggle" class="btn secondary" type="button">Dark Mode</button>
+        <button id="installBtn" class="btn secondary hidden" type="button">Install App</button>
+      </div>
+    </header>
+
+    <section class="grid-two">
+      <article class="card entry-card">
+        <h2>Add Income</h2>
+        <form id="incomeForm" class="entry-form">
+          <label>
+            <span>Date</span>
+            <input id="incomeDate" type="date" required />
+          </label>
+          <label>
+            <span>Income (USDT)</span>
+            <input id="incomeAmount" type="number" step="0.0001" min="0" required placeholder="0.00" />
+          </label>
+          <label>
+            <span>Note</span>
+            <input id="incomeNote" type="text" maxlength="140" placeholder="Client/source" />
+          </label>
+          <button type="submit" class="btn primary">Save Income</button>
+        </form>
+      </article>
+
+      <article class="card entry-card">
+        <h2>Add Expense</h2>
+        <form id="expenseForm" class="entry-form">
+          <label>
+            <span>Date</span>
+            <input id="expenseDate" type="date" required />
+          </label>
+          <label>
+            <span>Expense (USDT)</span>
+            <input id="expenseAmount" type="number" step="0.0001" min="0" required placeholder="0.00" />
+          </label>
+          <label>
+            <span>Category</span>
+            <input id="expenseCategory" type="text" maxlength="50" placeholder="Ads / Tools / Fees" />
+          </label>
+          <label>
+            <span>Note</span>
+            <input id="expenseNote" type="text" maxlength="140" placeholder="Optional note" />
+          </label>
+          <button type="submit" class="btn warning">Save Expense</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card rate-card">
+        <h2>Live Market Snapshot</h2>
+        <div class="rate-grid">
+          <div class="rate-row">
+            <p>1 USDT in <span id="selectedCurrencyLabel">INR</span></p>
+            <strong id="selectedRate">Loading...</strong>
+          </div>
+          <div class="rate-row">
+            <p>1 USDT in INR</p>
+            <strong id="inrRate">Loading...</strong>
+          </div>
+          <div class="rate-row">
+            <p>1 USDT in USD</p>
+            <strong id="usdRate">Loading...</strong>
+          </div>
+        </div>
+        <p id="rateStatus" class="status-text">Fetching rates...</p>
+      </article>
+
+      <article class="card reminder-card">
+        <h2>Daily Reminder</h2>
+        <form id="reminderForm" class="entry-form">
+          <label>
+            <span>Reminder Time</span>
+            <input id="reminderTime" type="time" required />
+          </label>
+          <label class="toggle-row">
+            <span>Enable Reminder</span>
+            <input id="reminderEnabled" type="checkbox" />
+          </label>
+          <button type="submit" class="btn secondary">Save Reminder</button>
+        </form>
+        <p id="reminderStatus" class="status-text">Reminder is off.</p>
+      </article>
+    </section>
+
+    <section class="summary-grid">
+      <article class="card summary-item" data-period="today">
+        <p>Today</p>
+        <h3 id="todayIncomeUsdt">Income: 0 USDT</h3>
+        <small id="todayIncomeFiat">Income: 0.00 INR</small>
+        <h4 id="todayExpenseUsdt">Expense: 0 USDT</h4>
+        <small id="todayExpenseFiat">Expense: 0.00 INR</small>
+        <h5 id="todayNetUsdt">Net: 0 USDT</h5>
+        <small id="todayNetFiat">Net: 0.00 INR</small>
+      </article>
+      <article class="card summary-item" data-period="week">
+        <p>This Week</p>
+        <h3 id="weekIncomeUsdt">Income: 0 USDT</h3>
+        <small id="weekIncomeFiat">Income: 0.00 INR</small>
+        <h4 id="weekExpenseUsdt">Expense: 0 USDT</h4>
+        <small id="weekExpenseFiat">Expense: 0.00 INR</small>
+        <h5 id="weekNetUsdt">Net: 0 USDT</h5>
+        <small id="weekNetFiat">Net: 0.00 INR</small>
+      </article>
+      <article class="card summary-item" data-period="month">
+        <p>This Month</p>
+        <h3 id="monthIncomeUsdt">Income: 0 USDT</h3>
+        <small id="monthIncomeFiat">Income: 0.00 INR</small>
+        <h4 id="monthExpenseUsdt">Expense: 0 USDT</h4>
+        <small id="monthExpenseFiat">Expense: 0.00 INR</small>
+        <h5 id="monthNetUsdt">Net: 0 USDT</h5>
+        <small id="monthNetFiat">Net: 0.00 INR</small>
+      </article>
+      <article class="card summary-item" data-period="all">
+        <p>Total</p>
+        <h3 id="allIncomeUsdt">Income: 0 USDT</h3>
+        <small id="allIncomeFiat">Income: 0.00 INR</small>
+        <h4 id="allExpenseUsdt">Expense: 0 USDT</h4>
+        <small id="allExpenseFiat">Expense: 0.00 INR</small>
+        <h5 id="allNetUsdt">Net: 0 USDT</h5>
+        <small id="allNetFiat">Net: 0.00 INR</small>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card goals-card">
+        <h2>Goal Tracker</h2>
+        <form id="goalsForm" class="entry-form">
+          <label>
+            <span>Daily Goal (USDT)</span>
+            <input id="goalDaily" type="number" min="0" step="0.0001" placeholder="0" />
+          </label>
+          <label>
+            <span>Weekly Goal (USDT)</span>
+            <input id="goalWeekly" type="number" min="0" step="0.0001" placeholder="0" />
+          </label>
+          <label>
+            <span>Monthly Goal (USDT)</span>
+            <input id="goalMonthly" type="number" min="0" step="0.0001" placeholder="0" />
+          </label>
+          <button type="submit" class="btn primary">Save Goals</button>
+        </form>
+        <div class="goal-progress-wrap">
+          <div class="goal-item">
+            <p id="goalDailyText">Daily: 0%</p>
+            <div class="goal-track"><span id="goalDailyBar"></span></div>
+          </div>
+          <div class="goal-item">
+            <p id="goalWeeklyText">Weekly: 0%</p>
+            <div class="goal-track"><span id="goalWeeklyBar"></span></div>
+          </div>
+          <div class="goal-item">
+            <p id="goalMonthlyText">Monthly: 0%</p>
+            <div class="goal-track"><span id="goalMonthlyBar"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card analytics-card">
+        <h2>Profit Analytics</h2>
+        <div class="analytics-grid">
+          <div class="analytic-box">
+            <p>Week vs Last Week (Net)</p>
+            <strong id="weekCompareValue">0 USDT</strong>
+            <small id="weekCompareMeta">No change yet</small>
+          </div>
+          <div class="analytic-box">
+            <p>Month vs Last Month (Net)</p>
+            <strong id="monthCompareValue">0 USDT</strong>
+            <small id="monthCompareMeta">No change yet</small>
+          </div>
+          <div class="analytic-box">
+            <p>Best Income Day (This Month)</p>
+            <strong id="bestDayValue">-</strong>
+            <small id="bestDayMeta">No data</small>
+          </div>
+          <div class="analytic-box">
+            <p>Avg Daily Net (This Month)</p>
+            <strong id="avgNetValue">0 USDT</strong>
+            <small id="avgNetMeta">0 entries</small>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card charts-card">
+      <div class="charts-head">
+        <h2>Charts Dashboard</h2>
+        <label class="inline-control" for="chartGranularity">
+          <span>Granularity</span>
+          <select id="chartGranularity">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </label>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>Trend (Income/Expense/Net)</h3>
+          <canvas id="trendChart" aria-label="Trend chart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Income vs Expense</h3>
+          <canvas id="comparisonChart" aria-label="Comparison chart"></canvas>
+        </div>
+      </div>
+      <p id="chartStatus" class="status-text">Chart data ready.</p>
+    </section>
+
+    <section class="grid-two">
+      <article class="card heatmap-card">
+        <div class="heatmap-head">
+          <h2>Calendar Heatmap</h2>
+          <div class="heatmap-nav">
+            <button type="button" class="btn secondary mini" id="heatmapPrev">Prev</button>
+            <strong id="heatmapMonthLabel">-</strong>
+            <button type="button" class="btn secondary mini" id="heatmapNext">Next</button>
+          </div>
+        </div>
+        <div class="heatmap-weekdays">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div id="heatmapGrid" class="heatmap-grid"></div>
+        <div class="heatmap-legend">
+          <span>Low</span>
+          <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i>
+          <span>High</span>
+        </div>
+      </article>
+
+      <article class="card tools-card">
+        <h2>Data Tools</h2>
+        <div class="tools-row">
+          <button id="exportCsvBtn" type="button" class="btn secondary">Export CSV</button>
+          <label class="inline-control" for="importMode">
+            <span>Import Mode</span>
+            <select id="importMode">
+              <option value="append">Append</option>
+              <option value="replace">Replace</option>
+            </select>
+          </label>
+          <button id="importCsvBtn" type="button" class="btn secondary">Import CSV</button>
+          <input id="importFile" type="file" accept=".csv,text/csv" class="hidden" />
+        </div>
+        <div class="tools-row">
+          <button id="clearAllDataBtn" type="button" class="btn danger">Clear All Data</button>
+        </div>
+        <p id="toolsStatus" class="status-text">Export/import ready.</p>
+      </article>
+    </section>
+<section class="card logs-card">
+      <div class="logs-head">
+        <h2>Transactions</h2>
+        <span id="transactionCount" class="hint">0 items</span>
+      </div>
+      <div class="filter-grid">
+        <label>
+          <span>Type</span>
+          <select id="filterType">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </label>
+        <label>
+          <span>Range</span>
+          <select id="filterRange">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="thisWeek">This Week</option>
+            <option value="thisMonth" selected>This Month</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>
+          <span>From</span>
+          <input id="filterFrom" type="date" disabled />
+        </label>
+        <label>
+          <span>To</span>
+          <input id="filterTo" type="date" disabled />
+        </label>
+        <label class="search-label">
+          <span>Search note/category</span>
+          <input id="filterQuery" type="search" placeholder="Search text" />
+        </label>
+      </div>
+      <p id="formMessage" class="status-text" aria-live="polite"></p>
+      <div id="transactionsList" class="entries-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog" class="entry-form">
+      <h3>Edit Transaction</h3>
+      <input id="editId" type="hidden" />
+      <label>
+        <span>Type</span>
+        <select id="editType" required>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </label>
+      <label>
+        <span>Date</span>
+        <input id="editDate" type="date" required />
+      </label>
+      <label>
+        <span>Amount (USDT)</span>
+        <input id="editAmount" type="number" min="0" step="0.0001" required />
+      </label>
+      <label>
+        <span>Category (expense only)</span>
+        <input id="editCategory" type="text" maxlength="50" placeholder="Optional" />
+      </label>
+      <label>
+        <span>Note</span>
+        <input id="editNote" type="text" maxlength="140" placeholder="Optional note" />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="editCancel" class="btn secondary">Cancel</button>
+        <button type="submit" class="btn primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="transactionTemplate">
+    <article class="entry-item">
+      <div>
+        <p class="entry-date"></p>
+        <p class="entry-note"></p>
+      </div>
+      <div class="entry-values">
+        <p class="entry-usdt"></p>
+        <p class="entry-fiat"></p>
+      </div>
+      <div class="entry-actions">
+        <button type="button" class="btn icon-btn edit-entry">Edit</button>
+        <button type="button" class="btn icon-btn delete-entry">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

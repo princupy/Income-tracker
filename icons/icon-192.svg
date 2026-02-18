@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" fill="none">
+  <rect width="192" height="192" rx="40" fill="#0D8F6F"/>
+  <circle cx="96" cy="96" r="62" fill="#0A6E56"/>
+  <path d="M58 111H82L92 81L106 125L116 99H134" stroke="#EAFBF6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#EAFBF6">USDT</text>
+</svg>
